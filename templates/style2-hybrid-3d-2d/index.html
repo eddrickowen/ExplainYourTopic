@@ -1,0 +1,21 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Style 2 — 3D-into-2D Hybrid Septic Tank</title>
+<style>
+  html,body{margin:0;background:#0B1120;overflow:hidden}
+  #stage{position:absolute;left:0;top:0;width:1920px;height:1080px;transform-origin:0 0;overflow:hidden;background:#0B1120;font-family:'DM Sans','DejaVu Sans',sans-serif}
+  #svg{position:absolute;inset:0;z-index:1}
+  #c3d{position:absolute;left:0;top:0;width:1920px;height:1080px;z-index:2;pointer-events:none}
+  #svgFg{position:absolute;inset:0;z-index:3;pointer-events:none}
+</style></head>
+<body>
+<div id="stage">
+  <svg id="svg" viewBox="0 0 1920 1080" width="1920" height="1080"><defs></defs></svg>
+  <canvas id="c3d" width="1920" height="1080"></canvas>
+  <svg id="svgFg" viewBox="0 0 1920 1080" width="1920" height="1080"><defs></defs></svg>
+</div>
+<script src="/engine/node_modules/gsap/dist/gsap.min.js"></script>
+<script src="/engine/node_modules/gsap/dist/CustomEase.min.js"></script>
+<script src="/engine/lib/explainer.js"></script>
+<script src="kit.js"></script>
+<script src="scene.js"></script>
+</body></html>

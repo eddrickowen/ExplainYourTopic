@@ -1,0 +1,61 @@
+{
+ "duration": 17.52,
+ "sfx": [
+  {
+   "t": 0.35,
+   "type": "whoosh",
+   "dur": 0.35,
+   "gain": 0.18,
+   "pitch": 1
+  },
+  {
+   "t": 1.869,
+   "type": "drop",
+   "dur": 0.35,
+   "gain": 0.22,
+   "pitch": 1
+  },
+  {
+   "t": 3.83,
+   "type": "whoosh",
+   "dur": 0.35,
+   "gain": 0.28,
+   "pitch": 1
+  },
+  {
+   "t": 7.485,
+   "type": "pop",
+   "dur": 0.35,
+   "gain": 0.22,
+   "pitch": 1
+  },
+  {
+   "t": 8.998,
+   "type": "chime",
+   "dur": 0.35,
+   "gain": 0.24,
+   "pitch": 1
+  },
+  {
+   "t": 11.15,
+   "type": "whoosh",
+   "dur": 0.35,
+   "gain": 0.24,
+   "pitch": 1
+  },
+  {
+   "t": 14.605,
+   "type": "drop",
+   "dur": 0.35,
+   "gain": 0.32,
+   "pitch": 1
+  },
+  {
+   "t": 15.003,
+   "type": "chime",
+   "dur": 0.35,
+   "gain": 0.24,
+   "pitch": 1
+  }
+ ]
+}

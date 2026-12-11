@@ -1,0 +1,16 @@
+{
+  "preset": "ambient-space",
+  "bpm": 92,
+  "key": 0,
+  "seed": 17,
+  "music_under_voice_db": -15,
+  "duck_db": 8,
+  "sfx_db": -3,
+  "lufs": -15,
+  "sections": [
+    { "t": 0,  "energy": 1 },
+    { "t": 5,  "energy": 3 },
+    { "t": 11, "energy": 2 },
+    { "t": 15, "energy": 3 }
+  ]
+}

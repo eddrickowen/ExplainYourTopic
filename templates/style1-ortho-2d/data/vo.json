@@ -1,0 +1,199 @@
+{
+  "duration": 17.52,
+  "wpm": 126.7,
+  "lines": [
+    {
+      "id": "main",
+      "text": "Ever wonder where your home's wastewater actually goes? Underground, a concrete septic tank separates waste into three layers as billions of bacteria break it down. Finally, clean liquid filters through gravel and soil, safely returning to nature.",
+      "start": 0.4,
+      "end": 16.221,
+      "words": [
+        {
+          "w": "Ever",
+          "start": 0.4,
+          "end": 0.616
+        },
+        {
+          "w": "wonder",
+          "start": 0.635,
+          "end": 0.959
+        },
+        {
+          "w": "where",
+          "start": 0.988,
+          "end": 1.258
+        },
+        {
+          "w": "your",
+          "start": 1.281,
+          "end": 1.497
+        },
+        {
+          "w": "home's",
+          "start": 1.516,
+          "end": 1.841
+        },
+        {
+          "w": "wastewater",
+          "start": 1.869,
+          "end": 2.409
+        },
+        {
+          "w": "actually",
+          "start": 2.456,
+          "end": 2.889
+        },
+        {
+          "w": "goes?",
+          "start": 2.926,
+          "end": 3.197
+        },
+        {
+          "w": "Underground,",
+          "start": 3.98,
+          "end": 4.754
+        },
+        {
+          "w": "a",
+          "start": 4.821,
+          "end": 4.95
+        },
+        {
+          "w": "concrete",
+          "start": 4.962,
+          "end": 5.477
+        },
+        {
+          "w": "septic",
+          "start": 5.522,
+          "end": 5.909
+        },
+        {
+          "w": "tank",
+          "start": 5.943,
+          "end": 6.201
+        },
+        {
+          "w": "separates",
+          "start": 6.223,
+          "end": 6.804
+        },
+        {
+          "w": "waste",
+          "start": 6.854,
+          "end": 7.177
+        },
+        {
+          "w": "into",
+          "start": 7.205,
+          "end": 7.463
+        },
+        {
+          "w": "three",
+          "start": 7.485,
+          "end": 7.808
+        },
+        {
+          "w": "layers",
+          "start": 7.836,
+          "end": 8.223
+        },
+        {
+          "w": "as",
+          "start": 8.257,
+          "end": 8.386
+        },
+        {
+          "w": "billions",
+          "start": 8.397,
+          "end": 8.913
+        },
+        {
+          "w": "of",
+          "start": 8.958,
+          "end": 9.087
+        },
+        {
+          "w": "bacteria",
+          "start": 9.098,
+          "end": 9.614
+        },
+        {
+          "w": "break",
+          "start": 9.659,
+          "end": 9.981
+        },
+        {
+          "w": "it",
+          "start": 10.009,
+          "end": 10.138
+        },
+        {
+          "w": "down.",
+          "start": 10.149,
+          "end": 10.472
+        },
+        {
+          "w": "Finally,",
+          "start": 11.3,
+          "end": 11.814
+        },
+        {
+          "w": "clean",
+          "start": 11.859,
+          "end": 12.18
+        },
+        {
+          "w": "liquid",
+          "start": 12.208,
+          "end": 12.594
+        },
+        {
+          "w": "filters",
+          "start": 12.627,
+          "end": 13.077
+        },
+        {
+          "w": "through",
+          "start": 13.116,
+          "end": 13.566
+        },
+        {
+          "w": "gravel",
+          "start": 13.605,
+          "end": 13.991
+        },
+        {
+          "w": "and",
+          "start": 14.025,
+          "end": 14.217
+        },
+        {
+          "w": "soil,",
+          "start": 14.234,
+          "end": 14.555
+        },
+        {
+          "w": "safely",
+          "start": 14.583,
+          "end": 14.969
+        },
+        {
+          "w": "returning",
+          "start": 15.003,
+          "end": 15.581
+        },
+        {
+          "w": "to",
+          "start": 15.631,
+          "end": 15.76
+        },
+        {
+          "w": "nature.",
+          "start": 15.771,
+          "end": 16.221
+        }
+      ]
+    }
+  ]
+}

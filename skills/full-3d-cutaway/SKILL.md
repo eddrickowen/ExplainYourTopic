@@ -85,13 +85,37 @@ Never represent a real-world object as a single flat box, cylinder, or green rec
 
 2. **Structural Trim, Caps & Connectors:** Add contrasting secondary geometry that gives scale—foundations, fascia trim, flange collars/copper rings around pipe joints, mortar caps, bolted inspection lids, railings, or rivets.
 
-3. **Recessed Openings & True Interior Depth:** Never paint flat decals onto a solid cube. Recess doors, windows (with frames + mullions + emissive glass), and cutaway cavities so shadows fall naturally inside the structure.
+3. **Mandatory Surface Sub-Shapes, Facade Cladding & Recessed Openings (Applies to ALL Hero Shapes):** Never leave any hero wall, tower tier, machine housing, or vehicle as a smooth plain primitive (`BoxGeometry` / `CylinderGeometry`). Every hero object must include **visible real-world sub-shapes** matching its physical counterpart:
+
+   * *Architecture / Towers / Landmarks:* Vertical mullions/fins (`≥ 3` per face), horizontal floor/spandrel bands + lit window strips (`≥ 1` band every `0.35–0.50` units of height), observation/mechanical rings, terrace parapets, and a recessed glazed lobby + entrance canopy with columns:
+
+     ```
+     // Procedural facade sub-shape loop (apply to every building/tower tier)
+     [-w * 0.34, 0, w * 0.34].forEach((mx) => {
+       const fin = new THREE.Mesh(new THREE.BoxGeometry(0.032, h, d + 0.035), ribMat);
+       fin.position.set(mx, h / 2, zOff); wg.add(fin);
+     });
+     for (let fl = 1; fl <= Math.floor((h - 0.25) / 0.36); fl++) {
+       const band = new THREE.Mesh(new THREE.BoxGeometry(w + 0.025, 0.055, d + 0.025), spandrelMat);
+       band.position.set(0, fl * 0.36, zOff); wg.add(band);
+       if (fl % 2 === 0) {
+         const win = new THREE.Mesh(new THREE.BoxGeometry(w + 0.015, 0.075, d + 0.015), litWinMat);
+         win.position.set(0, fl * 0.36 + 0.11, zOff); wg.add(win);
+       }
+     }
+     ```
+
+   * *Industrial / Machines / Vehicles:* Flanges, bolted collars, cooling fins, recessed vents/grilles, pressure gauges, pipe joints, and structural ribs.
+
+   * *Nature / Biology / Geology:* Branching roots/vessels, layered bark/membrane shells, and surface micro-relief.
 
 4. **Organic Edge Transitions & Micro-Scatter (Anti-Flat Rule):**
 
    * *Natural Surfaces:* Layer a base ground plane + an **overhanging cut edge lip** along `Z = +3.16` (overlapping flattened faceted shapes) + undulating multi-tone terrain patches + **80–120+ scattered micro-props** (wind-swaying 3-blade grass tufts, wildflowers, pebbles, gravel grains, boulders).
 
-   * *Underground / Internal Strata:* Break solid cross-sections into at least **3–4 color-separated strata** (e.g., topsoil, subsoil, lower clay, bedrock—or steel shell, insulation, core, casing) accented with 25–35+ embedded surface rocks/fasteners protruding slightly (`Z = 3.17–3.18`) across solid cutaway walls.
+   * *Underground / Internal Strata:* Break solid cross-sections into at least **3–4 color-separated strata** (e.g., topsoil, subsoil, lower clay, bedrock—or steel shell, insulation, core, casing) accented with 25–35+ embedded surface rocks/fasteners protruding slightly (`Z = 3.17–3.18`) across solid cutaway walls. Ensure all strata fit cleanly inside the underground camera frame so deeper layers (like bedrock) are never cropped off.
+
+5. **True X-Ray Cutaway Window (Zero Empty Black Holes):** When revealing deep 3D multi-row structures inside earth, rock, or casing (such as foundation piles, roots, or buried conduits), **never** carve out an empty black void around them. Keep solid backing strata behind the structure and place a **translucent X-ray front slice** (`MeshStandardMaterial({ transparent: true, opacity: 0.42, depthWrite: false })`) across the cutaway window so the surrounding dirt/rock visibly wraps every 3D depth row.
 
 ### 2. Stylized Flat-Shaded PBR Look & 3-Point Lighting Rig
 
@@ -184,7 +208,7 @@ Before running the full 24 fps render, export `--stills` covering **Beat 1 estab
 
 * \[ \] **Zero Blank Space & Visible Sky Band:** Do wide shots fill 100% of the frame edge-to-edge with all 5 depth layers (`p0`–`p4`) clearly readable?
 
-* \[ \] **Compound Shapes & Organic Detailing:** Are all buildings, machines, terrain surfaces, and subsurface strata built as multi-part compound forms (zero flat single-box grass or untextured brown walls)?
+* \[ \] **Compound Shapes, Facade Sub-Shapes & True X-Ray Soil:** Do ALL hero buildings/machines have visible real-world sub-shapes (vertical mullions/ribs, horizontal floor/window bands, flanges, recessed canopies—zero smooth windowless boxes), and do cutaway internals sit inside solid/translucent X-ray strata (zero empty black holes)?
 
 * \[ \] **Flush Contact & Zero Floating Geometry:** Does every stacked layer physically rest on its support at the same Z-depth (`Z = 3.16`) with zero hollow gap shadows, and do roots/pipes connect directly to their parent objects?
 
@@ -202,7 +226,8 @@ If any QA still fails, diagnose and patch using this table, then re-render `--st
 | ----- | ----- | ----- | 
 | **Blank empty space around the edges** | Cutaway slab is too narrow (`width < 40`) or sky backdrop is missing. | Extend ground, strata, and aquifer to `width ≥ 54`; add `140×62` gradient sky backdrop (`Z = -38`) + `FogExp2`. | 
 | **Sky, moon, or stars are cropped off** | Midground hills/mountains are too tall or `camEl` pitch is too steep. | Lower `camEl` to `0.08–0.10`, raise `camTy` slightly (`1.4–1.5`), flatten hills (`scale.y ≈ 0.42`), place moon/stars at `Y = 5.2..11.0`. | 
-| **Objects look flat, boxy, or "toy-like"** | Built from 1 primitive box without trim, recesses, or surface scatter. | Apply the 4-step Compound Shape Rule: add foundation/trim/caps, recessed openings, overhanging cut-edge lip (`Z = 3.16`), and 80+ micro-props. | 
+| **Objects look flat, boxy, or "toy-like"** | Built from smooth primitive boxes without facade sub-shapes, trim, or scatter. | Add vertical mullions/ribs, horizontal spandrel + lit window bands (`0.36u` step), recessed canopies/openings, overhanging cut-edge lip (`Z = 3.16`), and 80+ micro-props. |
+| **Cutaway piles/internals float in an empty hole** | Surrounding soil/casing was deleted instead of using an X-ray slice. | Keep solid backing strata behind the 3D cluster and add a translucent X-ray front slice (`opacity: 0.42, depthWrite: false`) so dirt/rock visibly wraps all depth rows. | 
 | **Rocks / props look like they float over dirt** | Supporting layer is recessed behind the front Z-depth of objects resting on it. | Bring the supporting bed flush to `Z = 3.16` directly touching the underside of the props; move visible flow/droplets onto the front cutaway face (`Z = 3.22`). | 
 | **Roots or pipes poke out mid-wall** | Underground path starts inside the soil wall with no surface parent above it. | Place a visible surface parent (tree/building) at the same `(X, Z)` near the cutaway edge and start the curve directly underneath it, emerging just below the cut lip. | 
 | **Two chambers seem disconnected** | Solid cutaway wall hides the transfer pipe between Stage A and Stage B. | Add a visible translucent glass cutaway bridge pipe (`Z = 3.16`) with copper joint rings and animated flow pulses connecting both chambers. | 
